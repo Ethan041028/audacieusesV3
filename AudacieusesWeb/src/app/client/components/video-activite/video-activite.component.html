@@ -1,0 +1,88 @@
+<div class="video-activite-container">
+  <div class="card">
+    <div class="card-header">
+      <h2>{{ activite.titre }}</h2>
+    </div>
+    <div class="card-body">
+      <p *ngIf="activite.description" class="activite-description">{{ activite.description }}</p>
+        <div class="video-content fade-in">        <div class="video-wrapper">
+          <!-- Vidéos locales ou directes (mp4, webm, etc.) -->
+          <video 
+            *ngIf="videoUrl && videoType === videoUrlService.VIDEO_TYPE.FILE"
+            [src]="videoUrl" 
+            controls 
+            (loadeddata)="onVideoLoaded()" 
+            (error)="onVideoError($event)"
+            (timeupdate)="onVideoTimeUpdate($event)"
+            (ended)="onVideoEnded()"
+            [poster]="activite.contenu?.poster || ''"
+            aria-label="Vidéo de la formation">
+          </video>
+            <!-- Vidéos YouTube -->
+          <iframe 
+            *ngIf="youtubeEmbedUrl && videoType === videoUrlService.VIDEO_TYPE.YOUTUBE"
+            width="100%" 
+            height="450"
+            [src]="youtubeEmbedUrl"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen
+            (load)="onEmbeddedVideoLoaded()"
+            title="YouTube video player">
+          </iframe>
+          
+          <!-- Vidéos Vimeo -->
+          <iframe 
+            *ngIf="vimeoEmbedUrl && videoType === videoUrlService.VIDEO_TYPE.VIMEO"
+            width="100%" 
+            height="450"
+            [src]="vimeoEmbedUrl"
+            frameborder="0"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            (load)="onEmbeddedVideoLoaded()"
+            title="Vimeo video player">
+          </iframe>
+          
+          <div *ngIf="!isVideoLoaded && !videoError" class="video-loading">
+            <div class="spinner"></div>
+            <p>Chargement de la vidéo...</p>
+          </div>
+            <div *ngIf="videoError" class="video-error">
+            <p>{{ videoError }}</p>
+            <div *ngIf="activite.contenu?.type === 'texte'">
+              <!-- Si c'est un contenu de type texte, montrer directement le contenu texte -->
+              <div class="content-message">
+                <p>Ce contenu est au format texte. Veuillez lire ci-dessous:</p>
+              </div>              <div *ngIf="activite.contenu?.texte" class="texte-content" [innerHTML]="activite.contenu.texte"></div>
+              <button class="btn btn-outline-primary" (click)="markTextContentAsCompleted()">
+                Marquer comme lu et continuer
+              </button>
+            </div>
+            <button *ngIf="activite.contenu?.type !== 'texte'" class="btn btn-primary" (click)="prepareVideoUrl()">Réessayer</button>
+          </div>
+        </div>
+        
+        <div class="video-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="videoProgress"></div>
+          </div>
+          <span class="progress-text">{{ videoProgress }}%</span>
+        </div>
+        
+        <div *ngIf="isVideoCompleted" class="video-completed fade-in">
+          <div class="completion-message">
+            <i class="fas fa-check-circle"></i>
+            <h3>Vidéo terminée !</h3>
+          </div>
+          <button class="btn btn-outline-primary" (click)="continueToNext()">
+            Continuer
+          </button>
+        </div>
+      </div>      <!-- Content for text type is now handled in the error section for better visibility -->
+      <div *ngIf="activite.contenu?.texte && !videoError" class="video-description fade-in">
+        <div [innerHTML]="activite.contenu.texte"></div>
+      </div>
+    </div>
+  </div>
+</div>

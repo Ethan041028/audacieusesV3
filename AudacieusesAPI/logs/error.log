@@ -1,0 +1,44 @@
+[2025-05-21 11:56:42] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-21 12:22:01] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-21 12:22:07] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-21 12:22:14] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-21 12:22:21] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-21 12:22:26] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-21 12:22:32] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-21 12:22:38] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-21 12:22:46] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-21 15:41:33] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-21 15:44:46] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 11:49:29] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 12:06:59] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 12:07:30] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 12:11:24] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 12:12:11] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 12:12:28] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 12:12:40] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 12:13:58] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 12:21:18] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 12:22:02] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 13:35:24] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 13:47:12] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 13:47:28] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 13:47:59] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 14:04:11] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 14:05:28] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-22 14:08:53] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-26 09:10:18] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-26 09:11:25] ERROR: 404 - Route non trouvée - /api/auth/refresh-token - /api/auth/refresh-token - POST - ::1
+[2025-05-26 09:13:50] ERROR: Erreur lors de la suppression de l'utilisateur: Cannot delete or update a parent row: a foreign key constraint fails (`audacieuses_db`.`evenements`, CONSTRAINT `fk_evenements_user` FOREIGN KEY (`createur_id`) REFERENCES `users` (`id`) ON DELETE NO ACTION ON UPDATE CASCADE)
+[2025-05-26 09:14:16] ERROR: Erreur lors de la suppression de l'utilisateur: Cannot delete or update a parent row: a foreign key constraint fails (`audacieuses_db`.`evenements`, CONSTRAINT `fk_evenements_user` FOREIGN KEY (`createur_id`) REFERENCES `users` (`id`) ON DELETE NO ACTION ON UPDATE CASCADE)
+[2025-05-26 09:16:24] ERROR: Erreur lors de la suppression de l'utilisateur: Cannot delete or update a parent row: a foreign key constraint fails (`audacieuses_db`.`evenements`, CONSTRAINT `fk_evenements_user` FOREIGN KEY (`createur_id`) REFERENCES `users` (`id`) ON DELETE NO ACTION ON UPDATE CASCADE)
+[2025-05-26 09:17:58] ERROR: 404 - Route non trouvée - /api/auth/refresh-token - /api/auth/refresh-token - POST - ::1
+[2025-05-26 09:18:46] ERROR: Erreur lors de l'enregistrement de la réponse: notNull Violation: ReponseClient.contenu cannot be null
+[2025-05-26 09:19:24] ERROR: Erreur lors de l'enregistrement de la réponse: notNull Violation: ReponseClient.contenu cannot be null
+[2025-05-26 09:21:09] ERROR: Erreur lors de la mise à jour de la progression du module 7 pour l'utilisateur 12: Cannot read properties of undefined (reading 'findAll')
+[2025-05-26 09:21:09] ERROR: Erreur lors de la mise à jour de la progression du module 7: Cannot read properties of undefined (reading 'findAll')
+[2025-05-26 09:21:43] ERROR: Erreur lors de l'enregistrement de la réponse: notNull Violation: ReponseClient.contenu cannot be null
+[2025-05-26 09:26:41] ERROR: Erreur lors de l'enregistrement de la réponse: notNull Violation: ReponseClient.contenu cannot be null
+[2025-05-26 09:26:53] ERROR: Erreur lors de l'enregistrement de la réponse: notNull Violation: ReponseClient.contenu cannot be null
+[2025-05-26 09:29:18] ERROR: Erreur lors de la synchronisation manuelle du modèle User: Too many keys specified; max 64 keys allowed
+[2025-05-26 09:37:35] ERROR: Erreur lors de la mise à jour de la progression du module 7 pour l'utilisateur 12: Cannot read properties of undefined (reading 'findAll')
+[2025-05-26 09:37:35] ERROR: Erreur lors de la mise à jour de la progression du module 7: Cannot read properties of undefined (reading 'findAll')

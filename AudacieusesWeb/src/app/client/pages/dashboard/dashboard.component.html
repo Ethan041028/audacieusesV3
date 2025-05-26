@@ -1,0 +1,101 @@
+<!-- Dashboard principal du client -->
+<div class="dashboard-container">
+  
+  <!-- En-tête avec statistiques de progression -->
+  <div class="dashboard-header">
+    <div class="user-welcome">
+      <h1>Bonjour, {{ user?.prenom }} !</h1>
+      <p>Bienvenue sur votre espace personnel</p>
+    </div>
+    
+    <div class="stats-card">
+      <div class="progress-circle">
+        <div class="progress-value">{{ getProgressPercentage() }}%</div>
+        <div class="progress-label">Progression</div>
+      </div>
+      
+      <div class="stats-details">
+        <div class="stat-item">
+          <span class="stat-value">{{ stats.completedModules }}</span>
+          <span class="stat-label">Modules terminés</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">{{ stats.inProgressModules }}</span>
+          <span class="stat-label">Modules en cours</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">{{ stats.completedSeances }}/{{ stats.totalSeances }}</span>
+          <span class="stat-label">Séances terminées</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Sections principales du dashboard -->
+  <div class="dashboard-main">
+    <!-- Modules récents -->
+    <div class="dashboard-card modules-card">
+      <div class="card-header">
+        <h2>Mes modules</h2>
+        <button class="view-all-btn" (click)="goToModules()">Voir tout</button>
+      </div>
+      
+      <div class="card-content" *ngIf="!loading.modules">
+        <div *ngIf="modulesList.length === 0" class="empty-state">
+          <p>Vous n'avez pas encore de modules assignés.</p>
+        </div>
+        
+        <div *ngIf="modulesList.length > 0" class="modules-list">
+          <div *ngFor="let module of modulesList.slice(0, 3)" class="module-item">
+            <div class="module-image">
+              <img [src]="getModuleImageFullUrl(module.image_url)" [alt]="module.titre">
+            </div>
+            <div class="module-info">
+              <h3>{{ module.titre }}</h3>
+              <p class="module-desc">{{ module.description | slice:0:100 }}{{ module.description.length > 100 ? '...' : '' }}</p>
+              
+              <!-- Barre de progression -->
+              <div *ngIf="module.progression" class="mt-3">
+                <div class="d-flex justify-content-between">
+                  <small>Progression</small>
+                  <small>{{ module.progression.completed }}/{{ module.progression.total }} séances</small>
+                </div>
+                <div class="progress" style="height: 10px;">
+                  <div class="progress-bar" 
+                       [ngClass]="{
+                         'bg-success': module.progression.status === 'TERMINE',
+                         'bg-warning': module.progression.status === 'EN_COURS',
+                         'bg-secondary': !module.progression.status || module.progression.status === 'NON_COMMENCE'
+                       }"
+                       [style.width.%]="module.progression.percentage" 
+                       role="progressbar" 
+                       [attr.aria-valuenow]="module.progression.percentage" 
+                       aria-valuemin="0" 
+                       aria-valuemax="100">
+                  </div>
+                </div>
+                <div class="text-end mt-1">
+                  <small>{{ module.progression.percentage | number:'1.0-0' }}%</small>
+                </div>
+              </div>
+              
+              <div class="module-meta">
+                <span class="module-level">{{ module.niveau }}</span>
+                <span class="module-duration">{{ module.duree }} heures</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-content loading" *ngIf="loading.modules">
+        <div class="spinner"></div>
+        <p>Chargement de vos modules...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
